@@ -17,14 +17,14 @@ This site uses the direct `esptool-js` bundle in `vendor/rgb2go-direct-flasher/`
 ## Supported Controllers
 
 ### Solo2Go (ESP32)
-| Version | Base | Ethernet | Differential | DMX | Ethernet+DMX | OLED |
-|---|---|---|---|---|---|---|
-| 0.15.0 | ✓ | ✓ | | ✓ | ✓ | |
-| 0.15.1 | ✓ | ✓ | | ✓ | ✓ | |
-| 0.15.3 | ✓ | ✓ | | ✓ | ✓ | ✓ |
-| 0.15.4 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 16.0.0 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 16.0.1 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Version | Base | Ethernet | Differential | DMX | Ethernet+DMX | OLED | IR Remote |
+|---|---|---|---|---|---|---|---|
+| 0.15.0 | ✓ | ✓ | | ✓ | ✓ | | |
+| 0.15.1 | ✓ | ✓ | | ✓ | ✓ | | |
+| 0.15.3 | ✓ | ✓ | | ✓ | ✓ | ✓ | |
+| 0.15.4 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| 16.0.0 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| 16.0.1 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Duo2Go - Rev 1 (ESP8266)
 | Version | Base | 160MHz (Recommended) |
@@ -46,24 +46,24 @@ This site uses the direct `esptool-js` bundle in `vendor/rgb2go-direct-flasher/`
 | 16.0.1 | ✓ | ✓ |
 
 ### Tetra2Go (ESP32)
-| Version | Base | Ethernet | Differential | OLED |
-|---|---|---|---|---|
-| 0.15.0 | ✓ | ✓ | ✓ | ✓ |
-| 0.15.1 | ✓ | ✓ | ✓ | ✓ |
-| 0.15.3 | ✓ | ✓ | ✓ | ✓ |
-| 0.15.4 | ✓ | ✓ | ✓ | ✓ |
-| 16.0.0 | ✓ | ✓ | ✓ | ✓ |
-| 16.0.1 | ✓ | ✓ | ✓ | ✓ |
+| Version | Base | Ethernet | Differential | OLED | IR Remote |
+|---|---|---|---|---|---|
+| 0.15.0 | ✓ | ✓ | ✓ | ✓ | |
+| 0.15.1 | ✓ | ✓ | ✓ | ✓ | |
+| 0.15.3 | ✓ | ✓ | ✓ | ✓ | |
+| 0.15.4 | ✓ | ✓ | ✓ | ✓ | |
+| 16.0.0 | ✓ | ✓ | ✓ | ✓ | |
+| 16.0.1 | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Octa2Go (ESP32)
-| Version | Base | Ethernet | OLED |
-|---|---|---|---|
-| 0.15.0 | ✓ | ✓ | ✓ |
-| 0.15.1 | ✓ | ✓ | ✓ |
-| 0.15.3 | ✓ | ✓ | ✓ |
-| 0.15.4 | ✓ | ✓ | ✓ |
-| 16.0.0 | ✓ | ✓ | ✓ |
-| 16.0.1 | ✓ | ✓ | ✓ |
+| Version | Base | Ethernet | OLED | IR Remote |
+|---|---|---|---|---|
+| 0.15.0 | ✓ | ✓ | ✓ | |
+| 0.15.1 | ✓ | ✓ | ✓ | |
+| 0.15.3 | ✓ | ✓ | ✓ | |
+| 0.15.4 | ✓ | ✓ | ✓ | |
+| 16.0.0 | ✓ | ✓ | ✓ | |
+| 16.0.1 | ✓ | ✓ | ✓ | ✓ |
 
 ### Matrix2Go (ESP32)
 | Version | Base |
@@ -79,9 +79,10 @@ This site uses the direct `esptool-js` bundle in `vendor/rgb2go-direct-flasher/`
 | Ethernet | Wired LAN8720 network module | Solo2Go, Tetra2Go, Octa2Go |
 | Differential | 4 extra outputs via differential receiver | Solo2Go, Tetra2Go |
 | DMX | Pixel-to-DMX adapter | Solo2Go, Duo2Go Rev 2 |
+| IR Remote | Infrared remote receiver | Solo2Go, Tetra2Go, Octa2Go (16.0.1) |
 
 **Selection rules:**
-- OLED and Differential are fully exclusive — cannot be combined with anything else
+- OLED, Differential, and IR Remote builds are fully exclusive — cannot be combined with anything else
 - Ethernet and DMX can be selected together on Solo2Go only (produces Eth+DMX firmware)
 - On controllers without DMX, Ethernet is also exclusive
 
@@ -107,6 +108,7 @@ bins/
     WLED_<ver>_Solo2Go-DMX.bin
     WLED_<ver>_Solo2Go-Eth-DMX.bin
     WLED_<ver>_Solo2Go-OLED.bin
+    WLED_<ver>_Solo2Go-IR.bin
   duo2go_v1/
     manifest_<ver>_<label>.json
     WLED_<ver>_Duo2Go.bin
@@ -121,11 +123,13 @@ bins/
     WLED_<ver>_Tetra2Go-Eth.bin
     WLED_<ver>_Tetra2Go-Diff.bin
     WLED_<ver>_Tetra2Go-OLED.bin
+    WLED_<ver>_Tetra2Go-IR.bin
   octa2go/
     manifest_<ver>_<addon>.json
     WLED_<ver>_Octa2Go.bin
     WLED_<ver>_Octa2Go-Eth.bin
     WLED_<ver>_Octa2Go-OLED.bin
+    WLED_<ver>_Octa2Go-IR.bin
   matrix2go/
     manifest_<ver>_base.json
     WLED_<ver>_Matrix2Go.bin

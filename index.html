@@ -355,12 +355,16 @@
     <div class="addon-chip" data-addon="dmx" onclick="toggleAddon(this)">
       <span class="addon-dot"></span>DMX Output
     </div>
+    <div class="addon-chip" data-addon="ir" onclick="toggleAddon(this)">
+      <span class="addon-dot"></span>IR Remote
+    </div>
   </div>
   <div class="addon-desc">
     <strong>OLED</strong> — Status display module &nbsp;&bull;&nbsp;
     <strong>Ethernet</strong> — Wired network module &nbsp;&bull;&nbsp;
     <strong>Differential</strong> — 4 extra outputs via differential receiver &nbsp;&bull;&nbsp;
-    <strong>DMX</strong> — Pixel-to-DMX adapter (combinable with Ethernet)
+    <strong>DMX</strong> — Pixel-to-DMX adapter (combinable with Ethernet) &nbsp;&bull;&nbsp;
+    <strong>IR Remote</strong> — Infrared remote receiver
   </div>
 </div>
 
@@ -416,7 +420,7 @@
 
 <footer>
   <span>&copy; <script>document.write(new Date().getFullYear())</script> <a href="https://rgb2go.com" target="_blank">RGB2Go</a></span>
-  <span style="color: var(--muted); font-size: 0.65rem;">rev 20261027.3</span>
+  <span style="color: var(--muted); font-size: 0.65rem;">rev 20261116-IR</span>
   <span>Powered by <a href="https://github.com/espressif/esptool-js" target="_blank">esptool-js</a></span>
 </footer>
 
@@ -439,7 +443,7 @@
         { value: "0.15.0", label: "0.15.0" },
       ],
       availability: {
-        "16.0.1": ["oled","eth","diff","dmx"],
+        "16.0.1": ["oled","eth","diff","dmx","ir"],
         "16.0.0": ["oled","eth","diff","dmx"],
         "0.15.4": ["oled","eth","diff","dmx"],
         "0.15.3": ["oled","eth","dmx"],
@@ -458,7 +462,7 @@
         { value: "0.15.0", label: "0.15.0" },
       ],
       availability: {
-        "16.0.1": ["oled","eth"],
+        "16.0.1": ["oled","eth","ir"],
         "16.0.0": ["oled","eth"],
         "0.15.4": ["oled","eth"],
         "0.15.3": ["oled","eth"],
@@ -485,7 +489,7 @@
         { value: "0.15.0", label: "0.15.0" },
       ],
       availability: {
-        "16.0.1": ["oled","eth","diff"],
+        "16.0.1": ["oled","eth","diff","ir"],
         "16.0.0": ["oled","eth","diff"],
         "0.15.4": ["oled","eth","diff"],
         "0.15.3": ["oled","eth","diff"],
@@ -532,11 +536,13 @@
   const manifests = {
     octa2go: (ver, addons) => {
       let key;
-      if (addons.has('eth'))       key = 'eth';
+      if (addons.has('ir'))        key = 'ir';
+      else if (addons.has('eth'))  key = 'eth';
       else if (addons.has('oled')) key = 'oled';
       else                         key = 'base';
       const filemap = {
         'base': `WLED_${ver}_Octa2Go.bin`,
+        'ir':   `WLED_${ver}_Octa2Go-IR.bin`,
         'eth':  `WLED_${ver}_Octa2Go-Eth.bin`,
         'oled': `WLED_${ver}_Octa2Go-OLED.bin`,
       };
@@ -549,12 +555,14 @@
     },
     tetra2go: (ver, addons) => {
       let key;
-      if (addons.has('diff'))      key = 'diff';
+      if (addons.has('ir'))        key = 'ir';
+      else if (addons.has('diff')) key = 'diff';
       else if (addons.has('eth'))  key = 'eth';
       else if (addons.has('oled')) key = 'oled';
       else                         key = 'base';
       const filemap = {
         'base': `WLED_${ver}_Tetra2Go.bin`,
+        'ir':   `WLED_${ver}_Tetra2Go-IR.bin`,
         'diff': `WLED_${ver}_Tetra2Go-Diff.bin`,
         'eth':  `WLED_${ver}_Tetra2Go-Eth.bin`,
         'oled': `WLED_${ver}_Tetra2Go-OLED.bin`,
@@ -566,8 +574,10 @@
       const hasDmx  = addons.has('dmx');
       const hasOled = addons.has('oled');
       const hasDiff = addons.has('diff');
+      const hasIr   = addons.has('ir');
       let key;
-      if (hasEth && hasDmx) key = 'eth-dmx';
+      if (hasIr)            key = 'ir';
+      else if (hasEth && hasDmx) key = 'eth-dmx';
       else if (hasEth)      key = 'eth';
       else if (hasDiff)     key = 'diff';
       else if (hasDmx)      key = 'dmx';
@@ -575,6 +585,7 @@
       else                  key = 'base';
       const filemap = {
         'base':    `WLED_${ver}_Solo2Go.bin`,
+        'ir':      `WLED_${ver}_Solo2Go-IR.bin`,
         'dmx':     `WLED_${ver}_Solo2Go-DMX.bin`,
         'eth':     `WLED_${ver}_Solo2Go-Eth.bin`,
         'eth-dmx': `WLED_${ver}_Solo2Go-Eth-DMX.bin`,
@@ -621,8 +632,8 @@
       // Check if DMX is available for current controller/version
       const dmxAvailable = !document.querySelector('[data-addon="dmx"]').classList.contains('unavailable');
 
-      // OLED and Diff are always fully exclusive
-      if (addon === 'oled' || addon === 'diff') {
+      // OLED, Differential, and IR builds are always fully exclusive.
+      if (addon === 'oled' || addon === 'diff' || addon === 'ir') {
         selected.clear();
         document.querySelectorAll('.addon-chip').forEach(c => c.classList.remove('selected'));
       }
@@ -633,8 +644,8 @@
           selected.clear();
           document.querySelectorAll('.addon-chip').forEach(c => c.classList.remove('selected'));
         } else {
-          // DMX available — eth can pair with dmx, but clear oled/diff
-          ['oled','diff'].forEach(x => {
+          // DMX available — eth can pair with dmx, but clear exclusive builds.
+          ['oled','diff','ir'].forEach(x => {
             if (selected.has(x)) {
               selected.delete(x);
               document.querySelector(`[data-addon="${x}"]`).classList.remove('selected');
@@ -642,9 +653,9 @@
           });
         }
       }
-      // DMX: clear oled/diff if present; eth can stay
+      // DMX: clear exclusive builds if present; eth can stay.
       if (addon === 'dmx') {
-        ['oled','diff'].forEach(x => {
+        ['oled','diff','ir'].forEach(x => {
           if (selected.has(x)) {
             selected.delete(x);
             document.querySelector(`[data-addon="${x}"]`).classList.remove('selected');
