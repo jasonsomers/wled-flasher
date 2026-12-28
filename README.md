@@ -4,6 +4,10 @@ Browser-based WLED firmware installer for RGB2Go controllers.
 
 **Live site:** https://jasonsomers.github.io/wled-flasher/
 
+New firmware versions are added alongside older releases; previous versions remain selectable.
+
+[16.1.0 release and matching source](https://github.com/jasonsomers/RGB2Go-WLED/releases/tag/v16.1.0-rgb2go)
+
 ## Requirements
 - Chrome or Edge (WebSerial API required — Firefox and Safari not supported)
 - CP210x or CH340 USB serial driver installed
@@ -25,6 +29,7 @@ This site uses the direct `esptool-js` bundle in `vendor/rgb2go-direct-flasher/`
 | 0.15.4 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | 16.0.0 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | 16.0.1 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 16.1.0 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Duo2Go - Rev 1 (ESP8266)
 | Version | Base | 160MHz (Recommended) |
@@ -44,6 +49,7 @@ This site uses the direct `esptool-js` bundle in `vendor/rgb2go-direct-flasher/`
 | 0.15.4 | ✓ | ✓ |
 | 16.0.0 | ✓ | ✓ |
 | 16.0.1 | ✓ | ✓ |
+| 16.1.0 | ✓ | ✓ |
 
 ### Tetra2Go (ESP32)
 | Version | Base | Ethernet | Differential | OLED | IR Remote |
@@ -54,6 +60,7 @@ This site uses the direct `esptool-js` bundle in `vendor/rgb2go-direct-flasher/`
 | 0.15.4 | ✓ | ✓ | ✓ | ✓ | |
 | 16.0.0 | ✓ | ✓ | ✓ | ✓ | |
 | 16.0.1 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 16.1.0 | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Octa2Go (ESP32)
 | Version | Base | Ethernet | OLED | IR Remote |
@@ -64,12 +71,14 @@ This site uses the direct `esptool-js` bundle in `vendor/rgb2go-direct-flasher/`
 | 0.15.4 | ✓ | ✓ | ✓ | |
 | 16.0.0 | ✓ | ✓ | ✓ | |
 | 16.0.1 | ✓ | ✓ | ✓ | ✓ |
+| 16.1.0 | ✓ | ✓ | ✓ | ✓ |
 
 ### Matrix2Go (ESP32)
 | Version | Base |
 |---|---|
 | 16.0.0 | ✓ |
 | 16.0.1 | ✓ |
+| 16.1.0 | ✓ |
 
 ## Add-on Modules
 
@@ -79,7 +88,7 @@ This site uses the direct `esptool-js` bundle in `vendor/rgb2go-direct-flasher/`
 | Ethernet | Wired LAN8720 network module | Solo2Go, Tetra2Go, Octa2Go |
 | Differential | 4 extra outputs via differential receiver | Solo2Go, Tetra2Go |
 | DMX | Pixel-to-DMX adapter | Solo2Go, Duo2Go Rev 2 |
-| IR Remote | Infrared remote receiver | Solo2Go, Tetra2Go, Octa2Go (16.0.1) |
+| IR Remote | Infrared remote receiver | Solo2Go, Tetra2Go, Octa2Go (16.0.1 and later) |
 
 **Selection rules:**
 - OLED, Differential, and IR Remote builds are fully exclusive — cannot be combined with anything else

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RGB2Go WLED Flasher</title>
   <!-- Direct esptool-js flasher: fixed at 115200 before and after stub upload. -->
-  <script type="module" src="vendor/rgb2go-direct-flasher/rgb2go-direct-flasher.mjs?rev=20261116-ir"></script>
+  <script type="module" src="vendor/rgb2go-direct-flasher/rgb2go-direct-flasher.mjs?rev=20261228"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
@@ -328,7 +328,8 @@
     <div>
       <label for="version">Firmware Version</label>
       <select id="version" onchange="updateAddons()">
-        <option value="16.0.1">16.0.1 &mdash; Latest</option>
+        <option value="16.1.0">16.1.0 &mdash; Latest</option>
+        <option value="16.0.1">16.0.1</option>
         <option value="16.0.0">16.0.0</option>
         <option value="0.15.4">0.15.4</option>
         <option value="0.15.3">0.15.3</option>
@@ -420,7 +421,7 @@
 
 <footer>
   <span>&copy; <script>document.write(new Date().getFullYear())</script> <a href="https://rgb2go.com" target="_blank">RGB2Go</a></span>
-  <span style="color: var(--muted); font-size: 0.65rem;">rev 20261208</span>
+  <span style="color: var(--muted); font-size: 0.65rem;">rev 20261228</span>
   <span>Powered by <a href="https://github.com/espressif/esptool-js" target="_blank">esptool-js</a></span>
 </footer>
 
@@ -435,7 +436,8 @@
   const controllers = {
     solo2go: {
       versions: [
-        { value: "16.0.1", label: "16.0.1 — Latest" },
+        { value: "16.1.0", label: "16.1.0 — Latest" },
+        { value: "16.0.1", label: "16.0.1" },
         { value: "16.0.0", label: "16.0.0" },
         { value: "0.15.4", label: "0.15.4" },
         { value: "0.15.3", label: "0.15.3" },
@@ -443,6 +445,7 @@
         { value: "0.15.0", label: "0.15.0" },
       ],
       availability: {
+        "16.1.0": ["oled","eth","diff","dmx","ir"],
         "16.0.1": ["oled","eth","diff","dmx","ir"],
         "16.0.0": ["oled","eth","diff","dmx"],
         "0.15.4": ["oled","eth","diff","dmx"],
@@ -454,7 +457,8 @@
     },
     octa2go: {
       versions: [
-        { value: "16.0.1", label: "16.0.1 — Latest" },
+        { value: "16.1.0", label: "16.1.0 — Latest" },
+        { value: "16.0.1", label: "16.0.1" },
         { value: "16.0.0", label: "16.0.0" },
         { value: "0.15.4", label: "0.15.4" },
         { value: "0.15.3", label: "0.15.3" },
@@ -462,6 +466,7 @@
         { value: "0.15.0", label: "0.15.0" },
       ],
       availability: {
+        "16.1.0": ["oled","eth","ir"],
         "16.0.1": ["oled","eth","ir"],
         "16.0.0": ["oled","eth"],
         "0.15.4": ["oled","eth"],
@@ -473,7 +478,8 @@
     },
     matrix2go: {
       versions: [
-        { value: "16.0.1", label: "16.0.1 — Latest" },
+        { value: "16.1.0", label: "16.1.0 — Latest" },
+        { value: "16.0.1", label: "16.0.1" },
         { value: "16.0.0", label: "16.0.0" },
       ],
       availability: {},
@@ -481,7 +487,8 @@
     },
     tetra2go: {
       versions: [
-        { value: "16.0.1", label: "16.0.1 — Latest" },
+        { value: "16.1.0", label: "16.1.0 — Latest" },
+        { value: "16.0.1", label: "16.0.1" },
         { value: "16.0.0", label: "16.0.0" },
         { value: "0.15.4", label: "0.15.4" },
         { value: "0.15.3", label: "0.15.3" },
@@ -489,6 +496,7 @@
         { value: "0.15.0", label: "0.15.0" },
       ],
       availability: {
+        "16.1.0": ["oled","eth","diff","ir"],
         "16.0.1": ["oled","eth","diff","ir"],
         "16.0.0": ["oled","eth","diff"],
         "0.15.4": ["oled","eth","diff"],
@@ -500,7 +508,8 @@
     },
     duo2go_v2: {
       versions: [
-        { value: "16.0.1", label: "16.0.1 — Latest" },
+        { value: "16.1.0", label: "16.1.0 — Latest" },
+        { value: "16.0.1", label: "16.0.1" },
         { value: "16.0.0", label: "16.0.0" },
         { value: "0.15.4", label: "0.15.4" },
         { value: "0.15.3", label: "0.15.3" },
@@ -509,6 +518,7 @@
         { value: "0.14.4", label: "0.14.4" },
       ],
       availability: {
+        "16.1.0": ["dmx"],
         "16.0.1": ["dmx"],
         "16.0.0": ["dmx"],
         "0.15.4": ["dmx"],
@@ -597,6 +607,7 @@
     duo2go_v2: (ver, addons) => {
       const hasDmx = addons.has('dmx');
       const filemap = {
+        "16.1.0": { base: { f: "WLED_16.1.0_Duo2Go_v2.bin",  m: "manifest_16.1.0_base.json" }, dmx: { f: "WLED_16.1.0_Duo2Go-DMX.bin", m: "manifest_16.1.0_dmx.json" } },
         "16.0.1": { base: { f: "WLED_16.0.1_Duo2Go_v2.bin",  m: "manifest_16.0.1_base.json" }, dmx: { f: "WLED_16.0.1_Duo2Go-DMX.bin", m: "manifest_16.0.1_dmx.json" } },
         "16.0.0": { base: { f: "WLED_16.0.0_Duo2Go-v2.bin",  m: "manifest_16.0.0_base.json" }, dmx: { f: "WLED_16.0.0_Duo2Go-DMX.bin", m: "manifest_16.0.0_dmx.json" } },
         "0.15.4": { base: { f: "WLED_0.15.4_Duo2Go-v2.bin",  m: "manifest_0.15.4_base.json" }, dmx: { f: "WLED_0.15.4_Duo2Go-DMX.bin", m: "manifest_0.15.4_dmx.json" } },
