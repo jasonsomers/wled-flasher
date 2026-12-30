@@ -1,0 +1,16 @@
+{
+  "name": "Duo2Go Rev 1 (160 MHz)",
+  "version": "16.1.0",
+  "builds": [
+    {
+      "chipFamily": "ESP8266",
+      "parts": [
+        {
+          "path": "WLED_16.1.0_Duo2Go-Rev1-160.bin",
+          "offset": 0,
+          "md5": "722f373fb7396bf0ea6b9414d5219347"
+        }
+      ]
+    }
+  ]
+}

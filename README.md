@@ -32,12 +32,15 @@ This site uses the direct `esptool-js` bundle in `vendor/rgb2go-direct-flasher/`
 | 16.1.0 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### Duo2Go - Rev 1 (ESP8266)
-| Version | Base | 160MHz (Recommended) |
+| Version | Base | 160 MHz |
 |---|---|---|
 | 0.13 | ✓ | |
 | 0.14.4 | ✓ | ✓ |
 | 0.15.0 | | ✓ |
 | 0.15.1 | | ✓ |
+| 16.1.0 | | ✓ |
+
+Back up settings and presets before installing 16.1.0 on Rev 1. A clean install was tested on hardware; preserving settings during an upgrade has not been tested. Use this build only on the original ESP8266, not an ESP32-converted Rev 1.
 
 ### Duo2Go - Rev 2 (ESP32)
 | Version | Base | DMX |

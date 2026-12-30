@@ -421,7 +421,7 @@
 
 <footer>
   <span>&copy; <script>document.write(new Date().getFullYear())</script> <a href="https://rgb2go.com" target="_blank">RGB2Go</a></span>
-  <span style="color: var(--muted); font-size: 0.65rem;">rev 20261228.3</span>
+  <span style="color: var(--muted); font-size: 0.65rem;">rev 20261230</span>
   <span>Powered by <a href="https://github.com/espressif/esptool-js" target="_blank">esptool-js</a></span>
 </footer>
 
@@ -531,7 +531,8 @@
     },
     duo2go_v1: {
       versions: [
-        { value: "0.15.1-160", label: "0.15.1 (160MHz) — Recommended" },
+        { value: "16.1.0-160", label: "16.1.0 (160 MHz) — Latest" },
+        { value: "0.15.1-160", label: "0.15.1 (160MHz)" },
         { value: "0.15.0-160", label: "0.15.0 (160MHz)" },
         { value: "0.14.4-160", label: "0.14.4 (160MHz)" },
         { value: "0.14.4",     label: "0.14.4" },
@@ -622,6 +623,7 @@
     },
     duo2go_v1: (ver) => {
       const filemap = {
+        "16.1.0-160": { f: "WLED_16.1.0_Duo2Go-Rev1-160.bin", m: "manifest_16.1.0_160.json" },
         "0.15.1-160": { f: "WLED_0.15.1_Duo2Go-160.bin", m: "manifest_0.15.1_160.json" },
         "0.15.0-160": { f: "WLED_0.15.0_Duo2Go-160.bin", m: "manifest_0.15.0_160.json" },
         "0.14.4-160": { f: "WLED_0.14.4_Duo2Go_160.bin", m: "manifest_0.14.4_160.json" },
@@ -634,6 +636,7 @@
   };
 
   const selected = new Set();
+
 
   function toggleAddon(el) {
     const addon = el.dataset.addon;
@@ -718,6 +721,7 @@
     const { manifest, filename } = manifests[ctrl](ver, selected);
     document.getElementById('flashBtn').dataset.manifest = manifest;
     document.getElementById('fwName').textContent = filename;
+
   }
 
   // Init
